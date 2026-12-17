@@ -26,38 +26,10 @@
     <p class="kicker">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
     <h1>قرآنك</h1>
     <p class="lead">المصحف والأذكار والسبحة ومواقيت الصلاة في مكان واحد. يقرأ لك، ويسمعك وأنت تقرأ، ويصحّح لك.</p>
-    <a class="btn btn-gold" href="https://github.com/MAHMED123m/quranak/releases/download/v1.39/quranak-1.39.apk" download>
+    <a class="btn btn-gold" href="quranak-1.39.apk" download>
       حمّل التطبيق (أندرويد)
     </a>
     <p class="note">الإصدار ١٫٣٩ · حجم الملف ٦٫٨ ميجابايت · مجاني بالكامل بدون إعلانات</p>
-    <p class="note note-count" id="dlCount">بيتحمّل من هنا مباشرة</p>
-    <script>
-    (function () {
-      var el = document.getElementById('dlCount');
-      if (!el || !window.fetch) return;
-      function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[Number(d)]; }); }
-      function times(n) {
-        if (n === 0) return 'لسه محدش حمّله';
-        if (n === 1) return 'اتحمّل مرة واحدة';
-        if (n === 2) return 'اتحمّل مرتين';
-        if (n >= 3 && n <= 10) return 'اتحمّل ' + ar(n) + ' مرات';
-        return 'اتحمّل ' + ar(n) + ' مرة';
-      }
-      fetch('https://api.github.com/repos/MAHMED123m/quranak/releases?per_page=100')
-        .then(function (r) { return r.json(); })
-        .then(function (list) {
-          if (!Array.isArray(list)) return;
-          var total = 0;
-          list.forEach(function (rel) {
-            (rel.assets || []).forEach(function (a) {
-              if (/^quranak-.*\.apk$/.test(a.name || '')) total += (a.download_count || 0);
-            });
-          });
-          el.textContent = times(total) + ' · العدّاد بيبدأ من النسخة ١٫٣٩';
-        })
-        .catch(function () {});
-    })();
-    </script>
   </section>
 
   <section class="features">
