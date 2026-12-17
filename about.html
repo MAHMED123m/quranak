@@ -31,7 +31,7 @@
 
   <div class="facts">
     <div class="fact"><span>الاسم</span><span>محمد حجازي</span></div>
-    <div class="fact"><span>السن</span><span>١٩ سنة</span></div>
+    <div class="fact"><span>السن</span><span><span id="ageValue">١٩</span> سنة</span></div>
     <div class="fact"><span>سنة الميلاد</span><span>٢٠٠٧</span></div>
     <div class="fact"><span>الجنسية</span><span>مصري</span></div>
   </div>
@@ -46,5 +46,17 @@
   </footer>
 
 </div>
+<script>
+  /* السن بيتحسب من تاريخ الميلاد ١٣/٤/٢٠٠٧ كل مرة تفتح الصفحة */
+  (function () {
+    var BIRTH = { y: 2007, m: 4, d: 13 };
+    var n = new Date();
+    var age = n.getFullYear() - BIRTH.y;
+    var m = n.getMonth() + 1;
+    if (m < BIRTH.m || (m === BIRTH.m && n.getDate() < BIRTH.d)) age -= 1;
+    var el = document.getElementById('ageValue');
+    if (el) el.textContent = String(age).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[Number(d)]; });
+  })();
+</script>
 </body>
 </html>
